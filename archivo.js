@@ -8,5 +8,6 @@ const ARCHIVE = [
   { titulo: 'Mi tortita', sub: 'Para tus 20 🎂', imagen: 'archivo/mi-tortita.jpg', de: 'mio', color: '#a8d8ff' },
   { titulo: 'Tu cartita', sub: '"Todavía no somos novios"', imagen: 'archivo/tu-cartita.jpg', de: 'tuyo', color: '#ffe08a' },
   { titulo: 'Mi cumpleaños', sub: 'Jupa de asteroide', carpeta: 'archivo/cumple-nico', paginas: 3, de: 'tuyo', color: '#b8f0d0' },
+  { titulo: 'Para mi aliancista', sub: 'Para el niño más lindo 💙', carpeta: 'archivo/nino-mas-lindo', paginas: 4, de: 'tuyo', color: '#a8d8ff' },
   { titulo: 'Nuestro primer mes', sub: '06.07 – 13.07', carpeta: 'archivo/primer-mes', paginas: 10, de: 'mio', color: '#ffb3c7' }
 ];
