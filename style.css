@@ -1373,7 +1373,7 @@ button { font: inherit; color: inherit; }
 .room.shelf-open .teddy,
 .room.shelf-open .log-basket { opacity: 0; transition: opacity .45s ease; }
 
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1) {
     .decor-desk { display: none; }
     .hanging.desk-only { display: none; }
 }
@@ -2273,8 +2273,28 @@ button { font: inherit; color: inherit; }
 }
 .reader.single #sheetLeft { display: none; }
 .reader.single .pg-right, .reader.single .face { border-radius: 4px 16px 16px 4px; box-shadow: inset 18px 0 26px -20px rgba(60, 30, 20, .45); }
-.reader.single .leaf { width: 100%; left: 0; transform-origin: left center; }
-.reader.single .leaf.turned { transform: rotateY(-180deg); }
+/* En una sola página (celular) la hoja gira en 2D: se pliega hacia el lomo con sombra.
+   El giro 3D falla en los navegadores de celular, sobre todo con la página girada. */
+.reader.single .leaf {
+    width: 100%;
+    left: 0;
+    transform-origin: left center;
+    transform-style: flat;
+    transition: transform .6s cubic-bezier(.45, .05, .3, 1);
+}
+.reader.single .leaf.turned { transform: scaleX(.001); }
+.reader.single .leaf .face.back { display: none; }
+.reader.single .leaf .face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(40, 20, 10, .45), rgba(40, 20, 10, .1) 70%, transparent);
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+.reader.single .leaf.turned .face::after { opacity: 1; }
 .reader.single .polaroid { margin: 4px auto 16px; width: min(56%, 220px); padding: 8px 8px 0; flex-shrink: 0; }
 .reader.single .polaroid .photo { aspect-ratio: 1; }
 .reader.single .polaroid:has(.has-img) { width: fit-content; max-width: 80%; }
@@ -2443,7 +2463,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* Sin chimenea (celular / pantalla cuadrada): se asoma por encima de la librería */
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1) {
     .easter-uni {
         left: calc(100% - var(--shelf-right) - var(--shelf-w) * .65 - var(--uni-w) / 2);
         bottom: calc(var(--shelf-bottom) + var(--shelf-w) * 1.7333 - var(--uni-w) * .5);
@@ -2550,7 +2570,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* En celular vertical la chimenea no cabe: se queda la ventana */
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1) {
     .fireplace, .secret-passage { display: none; }
 }
 

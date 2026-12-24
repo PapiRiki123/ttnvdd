@@ -1453,7 +1453,7 @@ let uniWalkTimer;
 let uniWanderTimer;
 
 const uniStage = () => room.querySelector('.stage');
-const isNarrowRoom = () => { const s = uniStage(); return s.clientWidth <= 760 || s.clientWidth <= s.clientHeight; };
+const isNarrowRoom = () => { const s = uniStage(); return s.clientWidth <= s.clientHeight; };
 
 function uniPosition() {
   const cs = getComputedStyle(uni); // durante una transición da la posición actual
