@@ -1,0 +1,1050 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1028">
+  <title>Feliz Navidad ❤️</title>
+  <script>
+    // En celular todo se ve en horizontal: celular.html muestra esta página girada si hace falta
+    (function () {
+      var phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+      if (phone && window.top === window && !/[?&]embed=/.test(location.search)) {
+        location.replace('celular.html' + location.search + location.hash);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-hearts" aria-hidden="true"><span>❄</span><span>♥</span><span>❄</span><span>♥</span><span>❄</span><span>♥</span></div>
+
+  <!-- 1. INTRO: llegando a la casa de Papá Noel -->
+  <section id="intro" class="screen active" aria-label="Llegando al Polo Norte">
+    <div class="cinema">
+      <svg class="exterior" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#05030f"/>
+            <stop offset=".45" stop-color="#160b20"/>
+            <stop offset=".75" stop-color="#32133e"/>
+            <stop offset="1" stop-color="#4a1f52"/>
+          </linearGradient>
+          <linearGradient id="auroraGreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6dffc8" stop-opacity="0"/>
+            <stop offset=".75" stop-color="#6dffc8" stop-opacity=".42"/>
+            <stop offset="1" stop-color="#6dffc8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="auroraRose" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff8fc8" stop-opacity="0"/>
+            <stop offset=".75" stop-color="#ff8fc8" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#ff8fc8" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="moonGlow">
+            <stop offset="0" stop-color="#fff6e8" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#fff6e8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cfc7ee"/>
+            <stop offset="1" stop-color="#9d92cc"/>
+          </linearGradient>
+          <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6f3ff"/>
+            <stop offset="1" stop-color="#bfb6e2"/>
+          </linearGradient>
+          <radialGradient id="smokeGrad">
+            <stop offset="0" stop-color="#e4def5" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#e4def5" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="warmGlow">
+            <stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="windowLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3c4"/>
+            <stop offset="1" stop-color="#ffb54d"/>
+          </linearGradient>
+          <pattern id="logs" width="60" height="24" patternUnits="userSpaceOnUse">
+            <rect width="60" height="24" fill="#7b3328"/>
+            <path d="M0 22.5H60" stroke="#57211b" stroke-width="3"/>
+            <circle cx="12" cy="11" r="2" fill="#5e241d" opacity=".6"/>
+          </pattern>
+          <pattern id="candy" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="16" height="16" fill="#fffafc"/>
+            <rect width="8" height="16" fill="#e0314f"/>
+          </pattern>
+          <symbol id="pine" viewBox="0 0 100 160">
+            <rect x="44" y="128" width="12" height="32" fill="#3b2418"/>
+            <path d="M50 0 L80 50 H20Z M50 30 L88 95 H12Z M50 70 L96 140 H4Z" fill="#103528"/>
+            <path d="M50 0 L62 20 Q56 26 50 20 Q44 26 38 20Z M50 30 L64 54 Q57 60 50 54 Q43 60 36 54Z M50 70 L66 96 Q58 103 50 96 Q42 103 34 96Z" fill="#eef0ff"/>
+          </symbol>
+        </defs>
+
+        <!-- Cielo (se mueve menos que el resto: efecto de profundidad) -->
+        <g id="sky">
+          <rect x="-200" y="-200" width="2000" height="1400" fill="url(#skyGrad)"/>
+          <g id="stars"></g>
+          <path class="aurora a1" d="M-100 330 C200 180 420 360 700 220 S1200 120 1700 260 L1700 110 C1300 -30 1000 130 700 50 S200 130 -100 70Z" fill="url(#auroraGreen)"/>
+          <path class="aurora a2" d="M-100 420 C250 300 500 420 820 300 S1300 240 1700 360 L1700 230 C1300 120 1000 230 760 170 S250 250 -100 220Z" fill="url(#auroraRose)"/>
+          <circle cx="960" cy="150" r="120" fill="url(#moonGlow)"/>
+          <circle cx="960" cy="150" r="46" fill="#fff4e6"/>
+          <circle cx="945" cy="140" r="9" fill="#e9dccb" opacity=".5"/>
+          <circle cx="975" cy="165" r="6" fill="#e9dccb" opacity=".5"/>
+        </g>
+
+        <!-- Mundo (la "cámara" se acerca a la puerta) -->
+        <g id="world">
+          <!-- montañas -->
+          <path d="M0 640 L140 500 L250 590 L420 410 L560 580 L700 470 L820 560 L980 400 L1150 590 L1300 470 L1450 580 L1600 480 V1000 H0Z" fill="#2a1b45"/>
+          <path d="M420 410 L461 460 L445 452 L430 464 L412 452 L395 462 L373 460Z M980 400 L1025 450 L1008 443 L993 456 L975 444 L958 455 L930 450Z M700 470 L747 505 L730 499 L716 510 L700 498 L684 508 L656 505Z" fill="#e9e4ff"/>
+
+          <!-- colinas y pinos lejanos -->
+          <path d="M0 700 Q250 610 520 670 T1050 650 T1600 640 V1000 H0Z" fill="url(#hillGrad)"/>
+          <use href="#pine" x="200" y="600" width="70" height="112" opacity=".9"/>
+          <use href="#pine" x="300" y="585" width="80" height="128"/>
+          <use href="#pine" x="1240" y="590" width="80" height="128"/>
+          <use href="#pine" x="1360" y="600" width="70" height="112" opacity=".9"/>
+
+          <!-- suelo nevado -->
+          <path d="M0 770 Q400 735 800 775 Q1200 735 1600 770 V1000 H0Z" fill="url(#snowGrad)"/>
+          <path d="M772 796 L828 796 L950 1000 L650 1000Z" fill="#d3cbee"/>
+
+          <!-- pinos cercanos -->
+          <use href="#pine" x="380" y="600" width="100" height="160"/>
+          <use href="#pine" x="1110" y="575" width="120" height="192"/>
+          <use href="#pine" x="470" y="560" width="130" height="208"/>
+          <use href="#pine" x="1005" y="610" width="100" height="160"/>
+
+          <!-- casa de Papá Noel -->
+          <ellipse cx="800" cy="797" rx="230" ry="16" fill="#8f86bd" opacity=".55"/>
+          <rect x="880" y="400" width="46" height="145" fill="#6a2a23"/>
+          <path d="M880 420H926M880 440H926M880 460H926M903 400V420M892 420V440M914 440V460" stroke="#4c1c17" stroke-width="2"/>
+          <rect x="874" y="392" width="58" height="16" rx="8" fill="#f4f2ff"/>
+          <g class="smoke" fill="url(#smokeGrad)">
+            <circle class="puff" cx="903" cy="380" r="20"/>
+            <circle class="puff" cx="903" cy="380" r="20"/>
+            <circle class="puff" cx="903" cy="380" r="20"/>
+          </g>
+          <rect x="650" y="585" width="300" height="210" fill="url(#logs)"/>
+          <path d="M640 596 L800 445 L960 596Z" fill="url(#logs)"/>
+          <path d="M600 604 L800 430 L1000 604" fill="none" stroke="#2c1424" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M596 590 L800 414 L1004 590" fill="none" stroke="#f4f2ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="roofLights"></g>
+
+          <circle cx="800" cy="522" r="26" fill="url(#windowLight)" stroke="#efe3cc" stroke-width="6"/>
+          <path d="M800 496V548M774 522H826" stroke="#efe3cc" stroke-width="4"/>
+
+          <rect x="676" y="622" width="76" height="66" rx="4" fill="url(#windowLight)" stroke="#efe3cc" stroke-width="6"/>
+          <path d="M714 622V688M676 655H752" stroke="#efe3cc" stroke-width="5"/>
+          <rect x="668" y="688" width="92" height="12" rx="6" fill="#f4f2ff"/>
+          <rect x="848" y="622" width="76" height="66" rx="4" fill="url(#windowLight)" stroke="#efe3cc" stroke-width="6"/>
+          <path d="M886 622V688M848 655H924" stroke="#efe3cc" stroke-width="5"/>
+          <rect x="840" y="688" width="92" height="12" rx="6" fill="#f4f2ff"/>
+
+          <rect x="760" y="682" width="80" height="114" rx="4" fill="#efe3cc"/>
+          <rect class="door-light" x="768" y="690" width="64" height="106" fill="#fff1c9"/>
+          <g class="door">
+            <rect x="768" y="690" width="64" height="106" fill="#1f5a3c"/>
+            <rect x="776" y="742" width="48" height="44" rx="3" fill="#18492f"/>
+            <circle cx="822" cy="748" r="4" fill="#f2c14e"/>
+            <circle cx="800" cy="716" r="15" fill="none" stroke="#2e8a50" stroke-width="7"/>
+            <circle cx="790" cy="708" r="2.5" fill="#e0314f"/>
+            <circle cx="811" cy="712" r="2.5" fill="#e0314f"/>
+            <circle cx="796" cy="727" r="2.5" fill="#e0314f"/>
+            <path d="M800 731 L792 740 M800 731 L808 740" stroke="#e0314f" stroke-width="3"/>
+          </g>
+          <rect x="752" y="794" width="96" height="10" rx="3" fill="#d8d2ee"/>
+
+          <circle cx="714" cy="655" r="110" fill="url(#warmGlow)" opacity=".35"/>
+          <circle cx="886" cy="655" r="110" fill="url(#warmGlow)" opacity=".35"/>
+          <circle class="door-glow" cx="800" cy="745" r="90" fill="url(#warmGlow)" opacity=".3"/>
+
+          <!-- muñeco de nieve -->
+          <circle cx="1090" cy="806" r="34" fill="#f4f2ff"/>
+          <circle cx="1090" cy="758" r="24" fill="#f4f2ff"/>
+          <circle cx="1090" cy="722" r="17" fill="#f4f2ff"/>
+          <circle cx="1084" cy="718" r="2.5" fill="#24102d"/>
+          <circle cx="1096" cy="718" r="2.5" fill="#24102d"/>
+          <path d="M1090 724 L1106 728 L1090 729Z" fill="#ff8a3d"/>
+          <path d="M1072 736 Q1090 744 1108 736 L1108 744 Q1090 752 1072 744Z M1100 740 L1110 766 L1102 768 L1095 744Z" fill="#ff6f91"/>
+          <circle cx="1090" cy="752" r="2.5" fill="#24102d"/>
+          <circle cx="1090" cy="764" r="2.5" fill="#24102d"/>
+
+          <!-- letrero -->
+          <rect x="662" y="790" width="12" height="110" fill="url(#candy)"/>
+          <g transform="rotate(-4 668 790)">
+            <rect x="606" y="766" width="124" height="42" rx="6" fill="#6b3f26" stroke="#4a2a18" stroke-width="3"/>
+            <text x="668" y="794" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="17" letter-spacing="2" fill="#fffafc">POLO NORTE</text>
+            <rect x="602" y="760" width="132" height="12" rx="6" fill="#f4f2ff"/>
+          </g>
+        </g>
+      </svg>
+
+      <div id="snowfall" class="snowfall" aria-hidden="true"></div>
+      <div class="letterbox top"></div>
+      <div class="letterbox bottom"></div>
+      <p class="caption caption-1">POLO NORTE · 24 DE DICIEMBRE</p>
+      <p class="caption caption-2">Alguien te estaba esperando…</p>
+      <div class="flash warm"></div>
+      <button id="skipIntro" class="skip-button">Saltar ›</button>
+    </div>
+  </section>
+
+  <!-- 2. SALA: Papá Noel, la librería, el árbol y los regalos -->
+  <section id="sala" class="screen" aria-label="La casa de Papá Noel">
+    <div id="room" class="room">
+      <div class="stage">
+        <div class="wall"></div>
+        <div class="floor"></div>
+        <div class="rug"></div>
+
+        <!-- Cabaña: viga del techo y postes de madera -->
+        <div class="beam" aria-hidden="true"></div>
+        <div class="post left" aria-hidden="true"></div>
+        <div class="post right" aria-hidden="true"></div>
+
+        <!-- Adornos colgando del techo (se dibujan desde script.js) -->
+        <div id="hangings" class="hangings" aria-hidden="true"></div>
+
+        <!-- Letrero de banderines "FELIZ NAVIDAD" (se dibuja desde script.js) -->
+        <svg id="banner" class="banner banner-wide" viewBox="0 0 600 110" aria-hidden="true"></svg>
+        <!-- en celular va en dos filas para que se lea -->
+        <svg id="bannerTop" class="banner banner-row1" viewBox="0 0 600 160" aria-hidden="true"></svg>
+        <svg id="bannerBottom" class="banner banner-row2" viewBox="0 0 600 160" aria-hidden="true"></svg>
+
+        <!-- Corona y cuadros en la pared (solo en pantallas grandes) -->
+        <svg class="wall-wreath decor-desk" viewBox="0 0 100 110" aria-hidden="true">
+          <g id="wreathLeaves"></g>
+          <path d="M50 74 l-14 10 l4 -14z M50 74 l14 10 l-4 -14z" fill="#c8243a"/>
+          <path d="M50 74 C38 62 30 70 38 78 C42 82 50 76 50 74 C50 76 58 82 62 78 C70 70 62 62 50 74Z" fill="#e0314f"/>
+          <circle cx="50" cy="75" r="4" fill="#a81d33"/>
+          <path d="M44 80 L38 104 L44 100 L47 106 L50 82Z M56 80 L62 104 L56 100 L53 106 L50 82Z" fill="#c8243a"/>
+        </svg>
+        <svg class="wall-frame frame-a decor-desk" viewBox="0 0 120 96" aria-hidden="true">
+          <rect width="120" height="96" rx="4" fill="#c8a24e"/>
+          <rect x="8" y="8" width="104" height="80" fill="#1a1238"/>
+          <circle cx="88" cy="26" r="7" fill="#fff4e6"/>
+          <path d="M8 70 L36 40 L54 58 L74 32 L112 70 V88 H8Z" fill="#cfc7ee"/>
+          <path d="M36 40 L44 49 L40 47 L36 51 L32 47 L28 49Z M74 32 L82 42 L78 40 L74 44 L70 40 L66 42Z" fill="#fff"/>
+          <path d="M20 88 L28 66 L36 88Z M92 88 L100 62 L108 88Z" fill="#1f6b43"/>
+          <circle cx="24" cy="20" r="1.5" fill="#fff"/><circle cx="56" cy="16" r="1.5" fill="#fff"/><circle cx="66" cy="28" r="1.2" fill="#fff"/>
+        </svg>
+        <svg class="wall-frame frame-b decor-desk" viewBox="0 0 80 96" aria-hidden="true">
+          <ellipse cx="40" cy="48" rx="40" ry="48" fill="#6b3f26"/>
+          <ellipse cx="40" cy="48" rx="32" ry="40" fill="#ffd6e1"/>
+          <path d="M28 60 q0 -18 12 -20 q12 2 12 20 q-4 12 -12 14 q-8 -2 -12 -14z" fill="#8a5a35"/>
+          <path d="M30 42 l-8 -14 l4 2 l-2 -8 l6 10 M50 42 l8 -14 l-4 2 l2 -8 l-6 10" stroke="#5b3a29" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="40" cy="66" r="4" fill="#e0314f"/>
+          <circle cx="35" cy="54" r="2" fill="#2a1620"/><circle cx="45" cy="54" r="2" fill="#2a1620"/>
+        </svg>
+
+        <div class="garland" aria-hidden="true">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path id="garlandPath"/><path id="garlandShine"/></svg>
+          <div id="garlandLights"></div>
+        </div>
+
+        <!-- Ventana con cortinas, corona, repisa con vela y flor de Pascua -->
+        <div class="window-wrap">
+          <div class="curtain-rod" aria-hidden="true"></div>
+          <button class="room-window hotspot" data-say="window" aria-label="Ventana"></button>
+          <svg class="curtain left" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 H60 Q50 60 30 100 Q46 150 40 200 H0Z" fill="#8f1f3a"/>
+            <path d="M14 0 Q20 60 12 110 Q16 160 12 200 M30 0 Q36 50 24 100" stroke="#6e1730" stroke-width="3" fill="none"/>
+            <rect x="0" y="92" width="38" height="10" rx="5" fill="#f2c14e"/>
+          </svg>
+          <svg class="curtain right" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M60 0 H0 Q10 60 30 100 Q14 150 20 200 H60Z" fill="#8f1f3a"/>
+            <path d="M46 0 Q40 60 48 110 Q44 160 48 200 M30 0 Q24 50 36 100" stroke="#6e1730" stroke-width="3" fill="none"/>
+            <rect x="22" y="92" width="38" height="10" rx="5" fill="#f2c14e"/>
+          </svg>
+          <svg class="window-wreath" viewBox="0 0 100 110" aria-hidden="true">
+            <g class="wreath-ring"></g>
+            <path d="M50 74 C38 62 30 70 38 78 C42 82 50 76 50 74 C50 76 58 82 62 78 C70 70 62 62 50 74Z" fill="#e0314f"/>
+            <circle cx="50" cy="75" r="4" fill="#a81d33"/>
+          </svg>
+          <div class="window-sill" aria-hidden="true">
+            <svg class="sill-candle" viewBox="0 0 30 60">
+              <ellipse cx="15" cy="57" rx="14" ry="3" fill="#c8a24e"/>
+              <rect x="9" y="24" width="12" height="33" rx="2" fill="#fffafc"/>
+              <circle cx="15" cy="14" r="11" fill="#ffd166" opacity=".25"/>
+              <path class="flame" d="M15 24 C9 20 12 11 15 6 C18 11 21 20 15 24Z" fill="#ffd166"/>
+            </svg>
+            <svg class="sill-plant" viewBox="0 0 40 50">
+              <path d="M8 30 H32 L28 50 H12Z" fill="#b2455e"/>
+              <g fill="#c8243a">
+                <ellipse cx="20" cy="14" rx="5" ry="11"/>
+                <ellipse cx="20" cy="14" rx="5" ry="11" transform="rotate(72 20 22)"/>
+                <ellipse cx="20" cy="14" rx="5" ry="11" transform="rotate(144 20 22)"/>
+                <ellipse cx="20" cy="14" rx="5" ry="11" transform="rotate(216 20 22)"/>
+                <ellipse cx="20" cy="14" rx="5" ry="11" transform="rotate(288 20 22)"/>
+              </g>
+              <circle cx="20" cy="22" r="3.5" fill="#f2c14e"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Pasillo secreto: queda detrás de la chimenea y aparece al tocarla 67 veces seguidas -->
+        <button id="secretPassage" class="secret-passage hotspot" aria-label="Pasillo secreto">
+          <svg viewBox="0 0 300 260" aria-hidden="true">
+            <defs>
+              <linearGradient id="passDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#05030a"/>
+                <stop offset=".6" stop-color="#120a10"/>
+                <stop offset="1" stop-color="#2a1610"/>
+              </linearGradient>
+              <radialGradient id="passGlow" cx=".5" cy=".55" r=".5">
+                <stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="0" y="10" width="300" height="250" rx="4" fill="#33242e"/>
+            <path d="M0 60 H300 M0 110 H300 M0 160 H300 M0 210 H300 M60 10 V60 M180 10 V60 M120 60 V110 M240 60 V110 M30 110 V160 M270 110 V160 M30 160 V210 M270 160 V210 M30 210 V260 M270 210 V260" stroke="#241820" stroke-width="3"/>
+            <path d="M58 260 V130 Q150 34 242 130 V260Z" fill="#4a3a44"/>
+            <path d="M72 260 V134 Q150 52 228 134 V260Z" fill="url(#passDark)"/>
+            <circle cx="150" cy="150" r="70" fill="url(#passGlow)"/>
+            <g id="passSteps"></g>
+            <path d="M74 136 l22 -4 l-6 20 M74 136 l14 16 M228 132 l-20 0 l8 18" stroke="#c9c2d6" stroke-opacity=".45" stroke-width="1" fill="none"/>
+            <g>
+              <rect x="34" y="120" width="8" height="26" rx="2" fill="#5b3a29"/>
+              <path class="flame" d="M38 120 C30 114 34 100 38 94 C42 100 46 114 38 120Z" fill="#ffb35c"/>
+              <circle cx="38" cy="108" r="16" fill="#ffd27a" opacity=".2"/>
+              <rect x="258" y="120" width="8" height="26" rx="2" fill="#5b3a29"/>
+              <path class="flame" d="M262 120 C254 114 258 100 262 94 C266 100 270 114 262 120Z" fill="#ffb35c"/>
+              <circle cx="262" cy="108" r="16" fill="#ffd27a" opacity=".2"/>
+            </g>
+          </svg>
+        </button>
+
+        <!-- Easter egg: unicornio escondido (detrás de la chimenea; en celular, sobre la librería) -->
+        <button id="easterUni" class="easter-uni peeking hotspot" aria-label="¿Qué es eso?">
+          <svg viewBox="0 0 160 140" aria-hidden="true">
+            <g class="uni-tail">
+              <circle cx="30" cy="72" r="12" fill="#ffb3c7"/>
+              <circle cx="20" cy="86" r="10" fill="#c9a7ff"/>
+              <circle cx="27" cy="100" r="9" fill="#a8d8ff"/>
+            </g>
+            <!-- patas: l1/l4 y l2/l3 se mueven alternadas al trotar -->
+            <g class="leg l2"><rect x="62" y="96" width="13" height="32" rx="6" fill="#f3e4ee" stroke="#ecd5e5" stroke-width="2"/><rect x="62" y="121" width="13" height="7" rx="3" fill="#f5b3c8"/></g>
+            <g class="leg l4"><rect x="106" y="94" width="13" height="34" rx="6" fill="#f3e4ee" stroke="#ecd5e5" stroke-width="2"/><rect x="106" y="121" width="13" height="7" rx="3" fill="#f5b3c8"/></g>
+            <g class="leg l1"><rect x="44" y="94" width="13" height="34" rx="6" fill="#fff5fb" stroke="#ecd5e5" stroke-width="2"/><rect x="44" y="121" width="13" height="7" rx="3" fill="#ffc2d4"/></g>
+            <g class="leg l3"><rect x="90" y="96" width="13" height="32" rx="6" fill="#fff5fb" stroke="#ecd5e5" stroke-width="2"/><rect x="90" y="121" width="13" height="7" rx="3" fill="#ffc2d4"/></g>
+            <ellipse cx="78" cy="86" rx="44" ry="28" fill="#fff5fb" stroke="#ecd5e5" stroke-width="2"/>
+            <ellipse cx="106" cy="70" rx="15" ry="22" transform="rotate(-28 106 70)" fill="#fff5fb"/>
+            <g class="uni-head">
+              <path d="M108 32 L112 10 L123 29Z" fill="#fff5fb" stroke="#ecd5e5" stroke-width="2"/>
+              <circle cx="120" cy="46" r="24" fill="#fff5fb" stroke="#ecd5e5" stroke-width="2"/>
+              <ellipse cx="138" cy="56" rx="15" ry="12" fill="#ffe3ef"/>
+              <ellipse cx="146" cy="53" rx="2" ry="2.6" fill="#e79ab8"/>
+              <path d="M134 64 q5 4 10 0" stroke="#3a2230" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M118 25 L131 1 L128 27Z" fill="#ffd166"/>
+              <path d="M121 18 L128 15 M123 11 L129 8" stroke="#f2a93b" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="104" cy="34" r="10" fill="#c9a7ff"/>
+              <circle cx="98" cy="48" r="9" fill="#ffb3c7"/>
+              <circle cx="100" cy="62" r="8" fill="#a8d8ff"/>
+              <circle cx="112" cy="25" r="8" fill="#b8f0d0"/>
+              <g class="eye-open"><ellipse cx="124" cy="44" rx="3.5" ry="4.5" fill="#3a2230"/><circle cx="125" cy="42.5" r="1.2" fill="#fff"/></g>
+              <path class="eye-closed" d="M119 45 q5 -5 10 0" stroke="#3a2230" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="126" cy="55" rx="5" ry="3" fill="#ff8fb1" opacity=".6"/>
+            </g>
+          </svg>
+        </button>
+
+        <button class="fireplace hotspot" aria-label="Chimenea">
+          <svg viewBox="0 0 300 260" aria-hidden="true">
+            <rect x="10" y="20" width="280" height="240" rx="6" fill="#4a2a3a"/>
+            <path d="M10 70H290M10 120H290M10 170H290M10 220H290M80 20V70M190 20V70M130 70V120M240 70V120M60 120V170M210 120V170M110 170V220M260 170V220M50 220V260M180 220V260" stroke="#3a1f2d" stroke-width="3"/>
+            <path d="M62 260 V140 Q150 70 238 140 V260Z" fill="#160810"/>
+            <g class="fire">
+              <path class="flame" d="M150 255 C108 240 116 188 140 158 C140 190 160 190 152 146 C186 178 196 230 150 255Z" fill="#ff8a3d"/>
+              <path class="flame f2" d="M150 255 C128 245 130 214 146 194 C148 214 162 214 158 188 C178 214 178 240 150 255Z" fill="#ffd166"/>
+            </g>
+            <rect x="98" y="238" width="104" height="14" rx="7" fill="#5b3a29" transform="rotate(-6 150 245)"/>
+            <rect x="98" y="238" width="104" height="14" rx="7" fill="#6b4532" transform="rotate(7 150 245)"/>
+            <rect x="0" y="0" width="300" height="26" rx="6" fill="#6b3f26"/>
+            <!-- sobre la repisa: velas, reloj y casitas -->
+            <g>
+              <rect x="96" y="-34" width="12" height="34" rx="2" fill="#fffafc"/>
+              <path class="flame" d="M102 -34 C96 -38 99 -47 102 -52 C105 -47 108 -38 102 -34Z" fill="#ffd166"/>
+              <rect x="192" y="-26" width="12" height="26" rx="2" fill="#fffafc"/>
+              <path class="flame" d="M198 -26 C192 -30 195 -39 198 -44 C201 -39 204 -30 198 -26Z" fill="#ffd166"/>
+              <rect x="128" y="-40" width="44" height="40" rx="8" fill="#c8a24e"/>
+              <circle cx="150" cy="-22" r="14" fill="#fbf3e6"/>
+              <path d="M150 -22 V-31 M150 -22 L157 -19" stroke="#3a2230" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M24 0 V-18 L36 -28 L48 -18 V0Z" fill="#cfc7ee"/><rect x="32" y="-12" width="8" height="8" fill="#ffd27a"/>
+              <path d="M22 -18 L36 -30 L50 -18" stroke="#fffafc" stroke-width="4" fill="none" stroke-linejoin="round"/>
+              <path d="M250 0 V-14 L262 -24 L274 -14 V0Z" fill="#ffd6e1"/><rect x="258" y="-9" width="8" height="7" fill="#ffd27a"/>
+              <path d="M248 -14 L262 -26 L276 -14" stroke="#fffafc" stroke-width="4" fill="none" stroke-linejoin="round"/>
+              <path d="M60 0 L70 -22 L80 0Z M218 0 L228 -20 L238 0Z" fill="#1f6b43"/>
+            </g>
+            <path d="M4 24 Q40 40 75 26 Q112 42 150 26 Q188 42 225 26 Q262 40 296 24" fill="none" stroke="#1f6b43" stroke-width="8" stroke-linecap="round"/>
+            <g class="mantel-lights">
+              <circle cx="22" cy="32" r="3.5" fill="#ff6f91"/><circle cx="58" cy="32" r="3.5" fill="#f2c14e"/>
+              <circle cx="96" cy="32" r="3.5" fill="#6dffc8"/><circle cx="132" cy="33" r="3.5" fill="#7cc6ff"/>
+              <circle cx="168" cy="33" r="3.5" fill="#ff6f91"/><circle cx="206" cy="32" r="3.5" fill="#f2c14e"/>
+              <circle cx="244" cy="32" r="3.5" fill="#6dffc8"/><circle cx="280" cy="32" r="3.5" fill="#7cc6ff"/>
+            </g>
+            <!-- Media roja: al tocarla salen muchos dulces (sobre todo chocolates) -->
+            <g id="candyStocking" class="stocking">
+              <rect x="22" y="4" width="66" height="112" fill="transparent"/>
+              <path d="M53 34 V12 q0 -8 7 -8 q7 0 7 7" fill="none" stroke="#fffafc" stroke-width="5" stroke-linecap="round"/>
+              <path d="M53 34 V12 q0 -8 7 -8 q7 0 7 7" fill="none" stroke="#e0314f" stroke-width="5" stroke-dasharray="3 4"/>
+              <g transform="rotate(-16 40 22)">
+                <rect x="34" y="8" width="13" height="24" rx="2" fill="#5b3423"/>
+                <rect x="34" y="20" width="13" height="12" fill="#c8243a"/>
+                <path d="M34 14 H47 M40.5 8 V20" stroke="#3e2216" stroke-width="1.2"/>
+              </g>
+              <path d="M34 26 h26 v40 q0 6 6 10 l14 8 q8 6 0 14 q-6 6 -16 2 l-26 -14 q-6 -4 -6 -12z" fill="#c8243a"/>
+              <rect x="31" y="26" width="32" height="12" rx="4" fill="#fffafc"/>
+            </g>
+            <path d="M240 26 h26 v40 q0 6 6 10 l14 8 q8 6 0 14 q-6 6 -16 2 l-26 -14 q-6 -4 -6 -12z" fill="#2a8a55"/>
+            <rect x="237" y="26" width="32" height="12" rx="4" fill="#fffafc"/>
+          </svg>
+        </button>
+
+        <!-- La librería se dibuja desde script.js (se usa aquí y en la vista de cerca) -->
+        <button id="shelfButton" class="bookshelf hotspot" aria-label="Acercarse a la librería"></button>
+
+        <!-- Canasta de leña, osito y mesita con leche y galletas (solo en pantallas grandes) -->
+        <svg class="log-basket decor-desk" viewBox="0 0 100 80" aria-hidden="true">
+          <rect x="18" y="14" width="64" height="16" rx="8" fill="#7a4a2e" transform="rotate(-12 50 22)"/>
+          <rect x="14" y="20" width="70" height="16" rx="8" fill="#8a5a35" transform="rotate(8 50 28)"/>
+          <circle cx="80" cy="30" r="7" fill="#c8a27a"/><circle cx="20" cy="22" r="7" fill="#c8a27a"/>
+          <path d="M8 34 H92 L84 78 H16Z" fill="#8a5a35"/>
+          <path d="M10 46 H90 M12 58 H88 M14 70 H86" stroke="#6b4228" stroke-width="3"/>
+          <path d="M8 34 H92" stroke="#5b3a29" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <svg class="teddy decor-desk" viewBox="0 0 100 110" aria-hidden="true">
+          <circle cx="28" cy="20" r="12" fill="#8a5a35"/><circle cx="72" cy="20" r="12" fill="#8a5a35"/>
+          <circle cx="28" cy="20" r="6" fill="#c8a27a"/><circle cx="72" cy="20" r="6" fill="#c8a27a"/>
+          <ellipse cx="50" cy="80" rx="30" ry="26" fill="#8a5a35"/>
+          <ellipse cx="50" cy="84" rx="17" ry="15" fill="#c8a27a"/>
+          <ellipse cx="22" cy="98" rx="13" ry="10" fill="#8a5a35"/><ellipse cx="78" cy="98" rx="13" ry="10" fill="#8a5a35"/>
+          <ellipse cx="22" cy="99" rx="7" ry="5" fill="#c8a27a"/><ellipse cx="78" cy="99" rx="7" ry="5" fill="#c8a27a"/>
+          <ellipse cx="20" cy="70" rx="9" ry="14" fill="#8a5a35" transform="rotate(25 20 70)"/>
+          <ellipse cx="80" cy="70" rx="9" ry="14" fill="#8a5a35" transform="rotate(-25 80 70)"/>
+          <circle cx="50" cy="38" r="26" fill="#8a5a35"/>
+          <ellipse cx="50" cy="46" rx="12" ry="9" fill="#c8a27a"/>
+          <ellipse cx="50" cy="42" rx="4.5" ry="3.5" fill="#2a1620"/>
+          <circle cx="40" cy="32" r="3" fill="#2a1620"/><circle cx="60" cy="32" r="3" fill="#2a1620"/>
+          <path d="M34 58 L50 64 L66 58 L62 70 L50 64 L38 70Z" fill="#e0314f"/>
+        </svg>
+        <svg class="side-table decor-desk" viewBox="0 0 120 120" aria-hidden="true">
+          <path class="steam" d="M82 22 q-4 -6 0 -12 q4 -6 0 -10" stroke="#fffafc" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+          <rect x="54" y="98" width="12" height="20" fill="#5b3a29"/>
+          <ellipse cx="60" cy="116" rx="26" ry="4" fill="#4a2a1f"/>
+          <ellipse cx="60" cy="58" rx="56" ry="12" fill="#6b3f26"/>
+          <rect x="4" y="56" width="112" height="10" fill="#6b3f26"/>
+          <ellipse cx="60" cy="56" rx="56" ry="12" fill="#8a5a35"/>
+          <rect x="54" y="66" width="12" height="34" fill="#6b3f26"/>
+          <rect x="16" y="24" width="18" height="30" rx="3" fill="#fffafc" opacity=".9"/>
+          <rect x="16" y="32" width="18" height="22" rx="2" fill="#f4f2ff"/>
+          <ellipse cx="50" cy="52" rx="20" ry="5" fill="#fffafc"/>
+          <circle cx="44" cy="47" r="7" fill="#c8894e"/><circle cx="56" cy="46" r="7" fill="#d29a5c"/><circle cx="50" cy="42" r="7" fill="#c8894e"/>
+          <g fill="#4a2a1f"><circle cx="42" cy="46" r="1.3"/><circle cx="46" cy="49" r="1.3"/><circle cx="55" cy="44" r="1.3"/><circle cx="58" cy="48" r="1.3"/><circle cx="49" cy="40" r="1.3"/><circle cx="52" cy="43" r="1.3"/></g>
+          <rect x="72" y="30" width="20" height="22" rx="4" fill="#c8243a"/>
+          <path d="M92 34 q8 0 8 8 q0 8 -8 8" stroke="#c8243a" stroke-width="4" fill="none"/>
+          <ellipse cx="82" cy="31" rx="10" ry="2.5" fill="#5b3a29"/>
+          <rect x="72" y="40" width="20" height="4" fill="#fffafc"/>
+        </svg>
+
+        <div class="tree-wrap">
+          <button class="tree hotspot" data-say="tree" aria-label="Árbol de Navidad">
+            <svg viewBox="0 0 400 620" aria-hidden="true">
+              <defs>
+                <radialGradient id="starGlow">
+                  <stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="treeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#0f4a32"/>
+                  <stop offset=".55" stop-color="#1d7a4c"/>
+                  <stop offset="1" stop-color="#12553a"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="200" cy="560" rx="175" ry="24" fill="#1a0a14" opacity=".45"/>
+              <rect x="182" y="470" width="36" height="80" fill="#5b3a29"/>
+              <ellipse cx="200" cy="548" rx="125" ry="16" fill="#8f1f3a"/>
+              <path d="M200 230 L52 470 Q126 492 200 480 Q274 492 348 470Z" fill="url(#treeGrad)"/>
+              <path d="M200 140 L82 340 Q141 360 200 350 Q259 360 318 340Z" fill="url(#treeGrad)"/>
+              <path d="M200 62 L114 212 Q157 228 200 220 Q243 228 286 212Z" fill="url(#treeGrad)"/>
+              <g id="treeGarlands" fill="none" stroke="#f2c14e" stroke-width="4" opacity=".9"></g>
+              <g class="ornaments">
+                <circle cx="160" cy="172" r="10" fill="#e0314f"/>
+                <circle cx="238" cy="150" r="9" fill="#ff6f91"/>
+                <circle cx="200" cy="118" r="8" fill="#f2c14e"/>
+                <circle cx="140" cy="282" r="11" fill="#f2c14e"/>
+                <circle cx="252" cy="262" r="10" fill="#e0314f"/>
+                <circle cx="192" cy="316" r="10" fill="#fffafc"/>
+                <circle cx="288" cy="322" r="10" fill="#ff6f91"/>
+                <circle cx="112" cy="402" r="11" fill="#ff6f91"/>
+                <circle cx="172" cy="380" r="10" fill="#e0314f"/>
+                <circle cx="242" cy="408" r="11" fill="#f2c14e"/>
+                <circle cx="300" cy="440" r="10" fill="#fffafc"/>
+                <circle cx="150" cy="452" r="10" fill="#f2c14e"/>
+                <circle cx="214" cy="456" r="11" fill="#e0314f"/>
+              </g>
+              <g id="treeLights"></g>
+              <g class="tree-star">
+                <circle cx="200" cy="52" r="44" fill="url(#starGlow)"/>
+                <path d="M200 26 L206.5 43.1 L224.7 44 L210.5 55.4 L215.3 73 L200 63 L184.7 73 L189.5 55.4 L175.3 44 L193.5 43.1Z" fill="#ffd166" stroke="#fff3b0" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </button>
+          <div id="gifts"></div>
+        </div>
+
+        <button class="santa-wrap hotspot" data-say="santa" aria-label="Papá Noel">
+          <svg viewBox="0 0 400 520" aria-hidden="true">
+            <defs>
+              <clipPath id="bodyClip"><ellipse cx="200" cy="318" rx="112" ry="104"/></clipPath>
+            </defs>
+            <ellipse cx="200" cy="500" rx="190" ry="16" fill="#1a0a14" opacity=".45"/>
+            <!-- sillón -->
+            <rect x="70" y="466" width="22" height="32" rx="4" fill="#3b1f15"/>
+            <rect x="308" y="466" width="22" height="32" rx="4" fill="#3b1f15"/>
+            <rect x="58" y="70" width="284" height="370" rx="80" fill="#5a1a33"/>
+            <rect x="86" y="96" width="228" height="300" rx="60" fill="#6e2342"/>
+            <g fill="#4e1630"><circle cx="140" cy="150" r="4"/><circle cx="200" cy="130" r="4"/><circle cx="260" cy="150" r="4"/><circle cx="130" cy="220" r="4"/><circle cx="270" cy="220" r="4"/></g>
+            <rect x="60" y="378" width="280" height="96" rx="24" fill="#5a1a33"/>
+            <rect x="24" y="250" width="84" height="226" rx="38" fill="#6e2342"/>
+            <rect x="292" y="250" width="84" height="226" rx="38" fill="#6e2342"/>
+            <ellipse cx="66" cy="262" rx="42" ry="18" fill="#7d2a4d"/>
+            <ellipse cx="334" cy="262" rx="42" ry="18" fill="#7d2a4d"/>
+
+            <!-- Papá Noel -->
+            <g class="santa-body">
+              <rect x="128" y="380" width="62" height="80" rx="18" fill="#c8243a"/>
+              <rect x="210" y="380" width="62" height="80" rx="18" fill="#c8243a"/>
+              <rect x="122" y="440" width="74" height="18" rx="9" fill="#fffafc"/>
+              <rect x="204" y="440" width="74" height="18" rx="9" fill="#fffafc"/>
+              <rect x="112" y="456" width="86" height="38" rx="16" fill="#1d1418"/>
+              <rect x="202" y="456" width="86" height="38" rx="16" fill="#1d1418"/>
+
+              <ellipse cx="200" cy="318" rx="112" ry="104" fill="#c8243a"/>
+              <ellipse cx="160" cy="290" rx="48" ry="62" fill="#fff" opacity=".06"/>
+              <g clip-path="url(#bodyClip)">
+                <rect x="186" y="210" width="28" height="220" fill="#fffafc"/>
+                <rect x="80" y="324" width="240" height="28" fill="#1d1418"/>
+                <path d="M80 400 Q200 440 320 400 V430 H80Z" fill="#fffafc"/>
+              </g>
+              <rect x="181" y="320" width="38" height="36" rx="5" fill="none" stroke="#f2c14e" stroke-width="7"/>
+
+              <path d="M122 236 C70 250 56 290 60 320 L98 324 C100 298 112 282 142 274Z" fill="#b51f33"/>
+              <path d="M278 236 C330 250 344 290 340 320 L302 324 C300 298 288 282 258 274Z" fill="#b51f33"/>
+              <rect x="54" y="312" width="50" height="16" rx="8" fill="#fffafc"/>
+              <rect x="296" y="312" width="50" height="16" rx="8" fill="#fffafc"/>
+              <ellipse cx="79" cy="338" rx="22" ry="15" fill="#1d1418"/>
+              <ellipse cx="321" cy="338" rx="22" ry="15" fill="#1d1418"/>
+
+              <circle cx="146" cy="174" r="10" fill="#f0b892"/>
+              <circle cx="254" cy="174" r="10" fill="#f0b892"/>
+              <circle cx="200" cy="170" r="54" fill="#f6c9a8"/>
+              <path d="M142 168 C136 240 160 290 200 300 C240 290 264 240 258 168 C246 200 230 206 200 206 C170 206 154 200 142 168Z" fill="#fbf8f4"/>
+              <g fill="#fbf8f4"><circle cx="164" cy="280" r="16"/><circle cx="200" cy="296" r="18"/><circle cx="236" cy="280" r="16"/><circle cx="150" cy="246" r="14"/><circle cx="250" cy="246" r="14"/></g>
+              <ellipse cx="200" cy="214" rx="8" ry="5" fill="#9b3a3a"/>
+              <path d="M200 196 C186 186 160 190 152 208 C170 206 186 210 200 204 C214 210 230 206 248 208 C240 190 214 186 200 196Z" fill="#fff"/>
+              <circle cx="168" cy="184" r="10" fill="#ff8fa0" opacity=".45"/>
+              <circle cx="232" cy="184" r="10" fill="#ff8fa0" opacity=".45"/>
+              <circle cx="200" cy="184" r="11" fill="#ee9d8c"/>
+              <g class="eyes" fill="#2a1620">
+                <ellipse cx="182" cy="164" rx="5" ry="6.5"/>
+                <ellipse cx="218" cy="164" rx="5" ry="6.5"/>
+              </g>
+              <path d="M170 150 Q182 142 194 150 M206 150 Q218 142 230 150" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path d="M146 132 C150 70 230 52 268 92 C290 116 300 150 312 176 L288 182 C276 150 262 128 252 122 L254 132Z" fill="#c8243a"/>
+              <rect x="138" y="116" width="124" height="28" rx="14" fill="#fffafc"/>
+              <circle cx="302" cy="184" r="16" fill="#fffafc"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Vista de cerca de la librería: libros y cajones -->
+      <div id="shelfView" class="shelf-view" aria-label="La librería de cerca">
+        <p class="small-text">LA LIBRERÍA DE PAPÁ NOEL</p>
+        <div id="shelfCloseup" class="shelf-closeup"></div>
+        <button id="shelfBack" class="back-button">← Volver a la sala</button>
+      </div>
+
+      <!-- Lo que sale de cada regalo -->
+      <div id="giftReveal" class="gift-reveal" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+        <article class="reveal-card">
+          <p id="revealCount" class="small-text"></p>
+          <div id="revealArt" class="reveal-art" aria-hidden="true"></div>
+          <h2 id="revealTitle"></h2>
+          <p id="revealText"></p>
+          <div id="revealCode" class="reveal-code" hidden>
+            <code id="revealCodeText"></code>
+            <button id="revealCopy" class="reveal-copy"></button>
+          </div>
+          <button id="revealClose" class="back-button"></button>
+        </article>
+      </div>
+
+      <!-- La grabadora antigua que sale del cajón 1 -->
+      <div id="recorderView" class="gift-reveal recorder-view" role="dialog" aria-modal="true" aria-label="Grabadora">
+        <article id="recorder" class="reveal-card recorder-card">
+          <p class="small-text">ALGO QUE QUERÍA DECIRTE</p>
+          <svg class="recorder-art" viewBox="0 0 320 220" aria-hidden="true">
+            <defs>
+              <pattern id="grille" width="9" height="9" patternUnits="userSpaceOnUse">
+                <rect width="9" height="9" fill="#3a2418"/>
+                <circle cx="4.5" cy="4.5" r="2" fill="#1c100b"/>
+              </pattern>
+            </defs>
+            <path d="M84 44 V22 Q84 10 96 10 H224 Q236 10 236 22 V44" fill="none" stroke="#3a2418" stroke-width="10" stroke-linecap="round"/>
+            <rect x="10" y="40" width="300" height="172" rx="18" fill="#8a5a35"/>
+            <rect x="10" y="40" width="300" height="40" rx="18" fill="#6b4228"/>
+            <rect x="10" y="64" width="300" height="16" fill="#6b4228"/>
+            <!-- teclas -->
+            <g class="key"><rect x="146" y="44" width="32" height="26" rx="4" fill="#d9c9ad"/><path d="M155 57 l7 -5 v10z M162 57 l7 -5 v10z" fill="#3a2418"/></g>
+            <g class="key key-play"><rect x="182" y="44" width="32" height="26" rx="4" fill="#d9c9ad"/><path d="M193 51 l11 6 l-11 6z" fill="#3a2418"/></g>
+            <g class="key key-pause"><rect x="218" y="44" width="32" height="26" rx="4" fill="#d9c9ad"/><path d="M229 51 h4 v12 h-4z M237 51 h4 v12 h-4z" fill="#3a2418"/></g>
+            <g class="key"><rect x="254" y="44" width="32" height="26" rx="4" fill="#d9c9ad"/><rect x="264" y="52" width="11" height="11" fill="#3a2418"/></g>
+            <circle class="rec-light" cx="40" cy="58" r="6" fill="#c8243a"/>
+            <text x="54" y="63" font-family="Montserrat, sans-serif" font-size="11" font-weight="800" letter-spacing="2" fill="#f3e6cf">REC</text>
+            <!-- frente -->
+            <rect x="24" y="90" width="272" height="110" rx="10" fill="#f3e6cf"/>
+            <circle cx="86" cy="145" r="44" fill="#6b4228"/>
+            <circle cx="86" cy="145" r="38" fill="url(#grille)"/>
+            <rect x="148" y="102" width="136" height="76" rx="8" fill="#2a1a14"/>
+            <rect x="156" y="108" width="120" height="62" rx="5" fill="#ffd6e1"/>
+            <text x="216" y="123" text-anchor="middle" font-family="Caveat, cursive" font-size="15" fill="#c8243a">para ti ♥</text>
+            <rect x="196" y="132" width="40" height="24" rx="3" fill="#3a2418" opacity=".85"/>
+            <g class="reel">
+              <circle cx="190" cy="144" r="15" fill="#fffafc" stroke="#3a2418" stroke-width="3"/>
+              <path d="M190 132 v24 M178 144 h24 M181.5 135.5 l17 17 M198.5 135.5 l-17 17" stroke="#3a2418" stroke-width="2.5"/>
+              <circle cx="190" cy="144" r="4" fill="#3a2418"/>
+            </g>
+            <g class="reel">
+              <circle cx="242" cy="144" r="15" fill="#fffafc" stroke="#3a2418" stroke-width="3"/>
+              <path d="M242 132 v24 M230 144 h24 M233.5 135.5 l17 17 M250.5 135.5 l-17 17" stroke="#3a2418" stroke-width="2.5"/>
+              <circle cx="242" cy="144" r="4" fill="#3a2418"/>
+            </g>
+            <rect x="160" y="184" width="112" height="8" rx="4" fill="#d9c9ad"/>
+            <rect x="30" y="206" width="30" height="10" rx="4" fill="#3a2418"/>
+            <rect x="260" y="206" width="30" height="10" rx="4" fill="#3a2418"/>
+          </svg>
+          <div class="tape-controls">
+            <button id="tapePlay" class="tape-play" aria-label="Reproducir">▶</button>
+            <div class="tape-progress"><div id="tapeBar" class="tape-bar"></div></div>
+            <span id="tapeTime" class="tape-time">0:00</span>
+          </div>
+          <button id="recorderClose" class="back-button">Guardar la grabadora</button>
+        </article>
+      </div>
+
+      <!-- El portarretrato de la librería, en grande -->
+      <div id="frameView" class="gift-reveal frame-view" role="dialog" aria-modal="true" aria-label="Portarretrato">
+        <article class="frame-card">
+          <div class="gold-frame"><img src="libros/3/foto.jpg" alt="Nuestra foto de Navidad" loading="lazy"></div>          <button id="frameClose" class="back-button">Volver a la librería</button>
+        </article>
+      </div>
+
+      <!-- Barra para cuidar al unicornio (aparece cuando sale) -->
+      <div id="uniBar" class="uni-bar" hidden>
+        <span id="uniLove" class="uni-love"></span>
+        <button data-uni="comer" aria-label="Darle de comer">🥕<span>Comer</span></button>
+        <button data-uni="acariciar" aria-label="Acariciarlo">🤚<span>Mimos</span></button>
+        <button data-uni="jugar" aria-label="Jugar">⭐<span>Jugar</span></button>
+        <button data-uni="dormir" aria-label="Dormir">💤<span>Dormir</span></button>
+        <button id="uniBarClose" class="uni-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <p id="roomHint" class="room-hint">Algo en esta sala es para ti… búscalo ✨</p>
+      <div class="flash warm"></div>
+      <div class="fade-black" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- SÓTANO SECRETO (se llega tocando 67 veces seguidas la chimenea) -->
+  <section id="sotano" class="screen" aria-label="El sótano secreto">
+    <div id="basement" class="basement">
+      <!-- La habitación en perspectiva: techo, paredes y piso (líneas desde script.js) -->
+      <svg id="basementShell" class="b-shell" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bsBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2536"/><stop offset="1" stop-color="#3a2d40"/></linearGradient>
+          <linearGradient id="bsLeft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e0a10"/><stop offset="1" stop-color="#271e2c"/></linearGradient>
+          <linearGradient id="bsRight" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0e0a10"/><stop offset="1" stop-color="#271e2c"/></linearGradient>
+          <linearGradient id="bsCeil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#09070a"/><stop offset="1" stop-color="#1c151e"/></linearGradient>
+          <linearGradient id="bsFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2419"/><stop offset=".55" stop-color="#4a2e20"/><stop offset="1" stop-color="#1e120c"/></linearGradient>
+        </defs>
+        <path d="M0 0 H100 L84 9 H16Z" fill="url(#bsCeil)"/>
+        <path d="M0 0 L16 9 V72 L0 100Z" fill="url(#bsLeft)"/>
+        <path d="M100 0 L84 9 V72 L100 100Z" fill="url(#bsRight)"/>
+        <rect x="16" y="9" width="68" height="63" fill="url(#bsBack)"/>
+        <path d="M16 72 H84 L100 100 H0Z" fill="url(#bsFloor)"/>
+        <g id="bsLines"></g>
+      </svg>
+      <div class="b-light" aria-hidden="true"></div>
+      <div class="b-rug" aria-hidden="true"></div>
+
+      <svg class="b-cobweb left" viewBox="0 0 100 100" aria-hidden="true"></svg>
+      <svg class="b-cobweb right" viewBox="0 0 100 100" aria-hidden="true"></svg>
+
+      <svg id="basementStairs" class="b-stairs" viewBox="0 -16 240 356" aria-hidden="true"></svg>
+
+      <div class="b-bulb" aria-hidden="true">
+        <span class="b-cord"></span>
+        <svg viewBox="0 0 40 56">
+          <rect x="13" y="0" width="14" height="12" rx="2" fill="#4a4a55"/>
+          <circle cx="20" cy="30" r="22" fill="#ffd27a" opacity=".25"/>
+          <path d="M12 12 H28 Q36 24 32 36 Q28 46 20 46 Q12 46 8 36 Q4 24 12 12Z" fill="#fff3c4"/>
+          <path d="M16 22 q4 8 8 0" stroke="#f2a93b" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Lucecitas colgando en la pared del fondo (se dibujan desde script.js) -->
+      <svg id="basementLights" class="b-lights" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+      <!-- Letrero de neón en la pared derecha -->
+      <div class="b-neon" aria-hidden="true">
+        <svg viewBox="0 0 100 90">
+          <path d="M50 82 C14 58 6 34 22 20 C34 10 46 16 50 28 C54 16 66 10 78 20 C94 34 86 58 50 82Z" fill="none" stroke="#ff6f91" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Mueble con repisas y la tele (el contenido de las repisas se dibuja desde script.js) -->
+      <div id="mediaUnit" class="b-unit">
+        <div class="u-top"><svg id="unitGarland" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        <div class="u-body">
+          <div class="u-side">
+            <div class="u-cell" data-items="books1"></div>
+            <div class="u-cell" data-items="capy"></div>
+            <div class="u-cell" data-items="books2"></div>
+          </div>
+          <div class="u-center">
+            <div class="u-cell" data-items="top"></div>
+            <div id="unitTv" class="u-cell u-tvbay"></div>
+            <div class="u-cabinet"><span></span><span></span></div>
+          </div>
+          <div class="u-side">
+            <div class="u-cell" data-items="ivy"></div>
+            <div class="u-cell" data-items="books3"></div>
+            <div class="u-cell" data-items="car"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Planta grande y lámpara de pie en la esquina del fondo -->
+      <svg class="b-plant" viewBox="0 0 100 140" aria-hidden="true">
+        <ellipse cx="50" cy="136" rx="30" ry="4" fill="#000" opacity=".4"/>
+        <g fill="#2f7a3e">
+          <path d="M50 92 C20 86 6 60 12 40 C30 46 44 66 50 92Z"/>
+          <path d="M50 92 C80 86 96 58 88 36 C70 44 56 66 50 92Z"/>
+          <path d="M50 92 C38 60 36 30 52 6 C64 30 62 60 50 92Z" fill="#3a9a4f"/>
+          <path d="M50 92 C28 74 14 74 4 80 C20 92 36 96 50 92Z" fill="#256b34"/>
+          <path d="M50 92 C72 74 86 74 96 82 C80 94 64 96 50 92Z" fill="#256b34"/>
+        </g>
+        <path d="M50 92 L52 6 M50 92 L12 40 M50 92 L88 36" stroke="#1f5a2c" stroke-width="1.5" fill="none"/>
+        <path d="M28 92 H72 L66 136 H34Z" fill="#c8a27a"/>
+        <path d="M26 90 H74 V98 H26Z" fill="#b08a62"/>
+        <path d="M32 108 H68 M33 120 H67" stroke="#a87e56" stroke-width="2"/>
+      </svg>
+      <svg class="b-lamp" viewBox="0 0 80 260" aria-hidden="true">
+        <defs><radialGradient id="lampGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="40" cy="44" r="40" fill="url(#lampGlow)"/>
+        <ellipse cx="40" cy="254" rx="26" ry="5" fill="#000" opacity=".4"/>
+        <ellipse cx="40" cy="250" rx="20" ry="5" fill="#3a2a2a"/>
+        <rect x="37" y="56" width="6" height="194" fill="#c8a24e"/>
+        <path d="M16 56 L26 20 H54 L64 56Z" fill="#ffe3b8"/>
+        <path d="M16 56 L26 20 H54 L64 56Z" fill="none" stroke="#e8c48e" stroke-width="2"/>
+        <ellipse cx="40" cy="56" rx="24" ry="4" fill="#fff3c4"/>
+      </svg>
+
+      <!-- Puf con cojín y mantita (adelante a la izquierda) -->
+      <svg class="b-pouf" viewBox="0 0 160 110" aria-hidden="true">
+        <ellipse cx="80" cy="104" rx="74" ry="7" fill="#000" opacity=".4"/>
+        <path d="M8 74 C6 34 40 20 80 20 C120 20 154 34 152 74 C150 100 120 106 80 106 C40 106 10 100 8 74Z" fill="#c9a7ff"/>
+        <path d="M30 40 C46 30 70 28 92 32" stroke="#e2d0ff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M12 82 C40 96 120 96 148 82" stroke="#a987e0" stroke-width="3" fill="none"/>
+        <rect x="52" y="6" width="56" height="34" rx="12" fill="#ffd6e1" transform="rotate(-8 80 23)"/>
+        <path d="M74 20 c0 -5 8 -5 8 0 c0 -5 8 -5 8 0 c0 5 -8 10 -8 10 c0 0 -8 -5 -8 -10z" fill="#ff6f91" transform="rotate(-8 80 23)"/>
+        <path d="M100 50 C120 46 140 56 146 76 C150 90 140 98 126 96 C116 84 104 66 100 50Z" fill="#ff8fb1"/>
+        <path d="M108 56 L136 90 M118 52 L144 80" stroke="#ffd6e1" stroke-width="2.5"/>
+      </svg>
+
+      <!-- Mesita con el tocadiscos -->
+      <button id="turntable" class="turntable hotspot" aria-label="Tocadiscos">
+        <!-- Tocadiscos en 3D: está a la derecha del centro, así que se ven su lado izquierdo y la tapa.
+             El vinilo está acostado sobre la tapa (círculo visto en ángulo). -->
+        <svg viewBox="0 0 240 210" aria-hidden="true">
+          <defs><clipPath id="labelClip"><circle cx="0" cy="0" r="16"/></clipPath></defs>
+          <ellipse cx="122" cy="204" rx="116" ry="6" fill="#000" opacity=".4"/>
+          <!-- mesita: pata de atrás, cubierta, canto y patas de adelante -->
+          <rect x="6" y="138" width="9" height="52" rx="2" fill="#2e1a12"/>
+          <path d="M20 152 H236 L214 134 H2Z" fill="#a8764e"/>
+          <path d="M20 152 H236 V164 H20Z" fill="#7a4a2e"/>
+          <path d="M20 152 L2 134 V146 L20 164Z" fill="#5b3423"/>
+          <rect x="26" y="164" width="11" height="40" rx="2" fill="#4a2a1f"/>
+          <rect x="220" y="164" width="11" height="40" rx="2" fill="#4a2a1f"/>
+          <!-- caja del tocadiscos -->
+          <ellipse cx="118" cy="150" rx="96" ry="5" fill="#000" opacity=".3"/>
+          <path d="M40 118 L16 62 V94 L40 150Z" fill="#5b3423"/>
+          <path d="M40 118 H210 L186 62 H16Z" fill="#8a5a35"/>
+          <path d="M48 114 H202 L182 68 H28Z" fill="#6b4228"/>
+          <rect x="40" y="118" width="170" height="32" rx="3" fill="#7a4a2e"/>
+          <circle class="tt-led" cx="54" cy="134" r="3" fill="#ff6f91"/>
+          <circle cx="178" cy="134" r="4" fill="#c8a24e"/><circle cx="194" cy="134" r="4" fill="#f2c14e"/>
+          <!-- plato y vinilo (acostados) -->
+          <g transform="translate(98 90) matrix(1 0 0.18 0.42 0 0)">
+            <circle r="50" fill="#000" opacity=".35" cy="8"/>
+            <circle r="48" fill="#3a3a40"/>
+            <g class="tt-record">
+              <circle r="45" fill="#141216"/>
+              <g fill="none" stroke="#2c2a30" stroke-width="1.6"><circle r="38"/><circle r="32"/><circle r="26"/><circle r="21"/></g>
+              <path d="M-30 -24 A38 38 0 0 1 0 -38" stroke="#fff" stroke-opacity=".2" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle r="16" fill="#ff6f91"/>
+              <image id="ttLabel" x="-16" y="-16" width="32" height="32" clip-path="url(#labelClip)" preserveAspectRatio="xMidYMid slice"/>
+              <circle r="2.5" fill="#d9d9de"/>
+            </g>
+          </g>
+          <!-- brazo -->
+          <g class="tt-arm">
+            <ellipse cx="172" cy="78" rx="9" ry="5" fill="#8a8a95"/>
+            <rect x="166" y="70" width="12" height="8" fill="#a8acb8"/>
+            <ellipse cx="172" cy="70" rx="7" ry="4" fill="#c9ccd6"/>
+            <path d="M172 72 L158 96 L134 100" stroke="#d9d9de" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="126" y="96" width="14" height="7" rx="2" fill="#3a3a40" transform="rotate(-10 133 99)"/>
+          </g>
+        </svg>
+      </button>
+
+      <!-- Cajón con los 3 discos (las portadas se ponen desde discos.js) -->
+      <div id="recordCrate" class="record-crate"></div>
+
+      <!-- Barra de lo que está sonando -->
+      <div id="nowPlaying" class="now-playing" hidden>
+        <img id="npCover" alt="">
+        <div class="np-info">
+          <strong id="npTitle"></strong>
+          <span id="npTrack"></span>
+          <div class="np-progress"><div id="npBar"></div></div>
+        </div>
+        <button id="npPrev" aria-label="Canción anterior">⏮</button>
+        <button id="npPlay" aria-label="Pausar">❚❚</button>
+        <button id="npNext" aria-label="Canción siguiente">⏭</button>
+      </div>
+      <!-- Mesita de estar en 3D: la cubierta se ve desde arriba (más angosta al fondo) -->
+      <svg class="b-table" viewBox="0 0 240 150" aria-hidden="true">
+        <ellipse cx="120" cy="145" rx="116" ry="6" fill="#000" opacity=".4"/>
+        <!-- patas de atrás (más cortas y oscuras) -->
+        <rect x="34" y="74" width="9" height="56" rx="2" fill="#2e1a12"/>
+        <rect x="197" y="74" width="9" height="56" rx="2" fill="#2e1a12"/>
+        <!-- repisa de abajo -->
+        <path d="M20 128 H220 L204 112 H36Z" fill="#5b3423"/>
+        <path d="M20 128 H220 V134 H20Z" fill="#4a2a1f"/>
+        <rect x="52" y="110" width="40" height="12" rx="2" fill="#2a5a45"/><rect x="56" y="102" width="34" height="8" rx="2" fill="#c8a24e"/>
+        <ellipse cx="166" cy="120" rx="20" ry="6" fill="#8f1f3a"/><ellipse cx="166" cy="117" rx="20" ry="6" fill="#b2455e"/>
+        <!-- patas de adelante -->
+        <rect x="12" y="92" width="12" height="52" rx="3" fill="#4a2a1f"/>
+        <rect x="216" y="92" width="12" height="52" rx="3" fill="#4a2a1f"/>
+        <!-- cubierta: cara de arriba + canto delantero -->
+        <path d="M0 84 H240 L218 62 H22Z" fill="#a8764e"/>
+        <path d="M14 80 L30 66 M60 80 L66 66 M110 80 L112 66 M160 80 L158 66 M206 80 L194 66" stroke="#8a5a35" stroke-width="1.2" opacity=".6"/>
+        <path d="M0 84 H240 V96 Q240 98 238 98 H2 Q0 98 0 96Z" fill="#7a4a2e"/>
+        <path d="M74 80 H166 L160 66 H80Z" fill="#ffd6e1" opacity=".85"/>
+        <!-- libritos con vela -->
+        <ellipse cx="34" cy="79" rx="26" ry="3" fill="#000" opacity=".25"/>
+        <rect x="12" y="66" width="46" height="12" rx="2" fill="#8f1f3a"/>
+        <path d="M12 66 L18 61 H62 L58 66Z" fill="#b2455e"/>
+        <rect x="16" y="56" width="40" height="10" rx="2" fill="#1f3b5c"/>
+        <path d="M16 56 L21 52 H60 L56 56Z" fill="#2c5585"/>
+        <rect x="30" y="36" width="10" height="18" rx="2" fill="#fffafc"/>
+        <ellipse cx="35" cy="36" rx="5" ry="1.8" fill="#f0e6d8"/>
+        <circle cx="35" cy="30" r="10" fill="#ffd166" opacity=".22"/>
+        <path class="flame" d="M35 36 C30 32 33 25 35 21 C37 25 40 32 35 36Z" fill="#ffd166"/>
+        <!-- dos tazas (cilindros) -->
+        <path class="steam" d="M80 46 q-4 -6 0 -12 q4 -6 0 -10" stroke="#fffafc" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path class="steam" d="M108 46 q-4 -6 0 -12 q4 -6 0 -10" stroke="#fffafc" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <ellipse cx="81" cy="74" rx="13" ry="3.5" fill="#000" opacity=".25"/>
+        <path d="M70 52 V70 A11 3.5 0 0 0 92 70 V52Z" fill="#ff8fb1"/>
+        <path d="M92 56 q8 0 8 7 q0 7 -8 7" stroke="#e8789a" stroke-width="3.5" fill="none"/>
+        <ellipse cx="81" cy="52" rx="11" ry="3.5" fill="#ffb3c7"/><ellipse cx="81" cy="52.5" rx="9" ry="2.6" fill="#6b3f26"/>
+        <path d="M76 63 c0 -3 5 -3 5 0 c0 -3 5 -3 5 0 c0 3 -5 6 -5 6 c0 0 -5 -3 -5 -6z" fill="#fffafc"/>
+        <ellipse cx="109" cy="74" rx="13" ry="3.5" fill="#000" opacity=".25"/>
+        <path d="M98 52 V70 A11 3.5 0 0 0 120 70 V52Z" fill="#f4eef6"/>
+        <path d="M120 56 q8 0 8 7 q0 7 -8 7" stroke="#ddd3e3" stroke-width="3.5" fill="none"/>
+        <ellipse cx="109" cy="52" rx="11" ry="3.5" fill="#fffafc"/><ellipse cx="109" cy="52.5" rx="9" ry="2.6" fill="#6b3f26"/>
+        <circle cx="105" cy="51" r="2.5" fill="#fffafc"/><circle cx="111" cy="50" r="2.5" fill="#ffd6e1"/>
+        <!-- plato de galletas -->
+        <ellipse cx="148" cy="75" rx="22" ry="5.5" fill="#000" opacity=".2"/>
+        <ellipse cx="148" cy="73" rx="22" ry="5.5" fill="#fffafc"/><ellipse cx="148" cy="73" rx="15" ry="3.5" fill="#efe7f2"/>
+        <ellipse cx="140" cy="69" rx="7" ry="4" fill="#a8703e"/><ellipse cx="140" cy="68" rx="7" ry="4" fill="#c8894e"/>
+        <ellipse cx="154" cy="69" rx="7" ry="4" fill="#b07a46"/><ellipse cx="154" cy="68" rx="7" ry="4" fill="#d29a5c"/>
+        <ellipse cx="147" cy="64" rx="7" ry="4" fill="#a8703e"/><ellipse cx="147" cy="63" rx="7" ry="4" fill="#c8894e"/>
+        <g fill="#4a2a1f"><circle cx="138" cy="68" r="1.1"/><circle cx="142" cy="69" r="1.1"/><circle cx="153" cy="67" r="1.1"/><circle cx="156" cy="69" r="1.1"/><circle cx="146" cy="62" r="1.1"/><circle cx="149" cy="64" r="1.1"/></g>
+        <!-- florerito -->
+        <ellipse cx="188" cy="78" rx="10" ry="2.5" fill="#000" opacity=".25"/>
+        <path d="M180 76 h16 l-3 -18 h-10z" fill="#a8d8ff" opacity=".85"/>
+        <ellipse cx="188" cy="58" rx="5" ry="1.6" fill="#cde9ff"/>
+        <path d="M188 58 V40 M188 52 L180 42 M188 50 L197 40" stroke="#2a8a55" stroke-width="2"/>
+        <circle cx="188" cy="38" r="5" fill="#ff6f91"/><circle cx="179" cy="40" r="4" fill="#ffd166"/><circle cx="198" cy="38" r="4" fill="#c9a7ff"/>
+        <!-- portarretratos (con pata de apoyo) -->
+        <path d="M226 74 L232 50" stroke="#8a6a2e" stroke-width="3"/>
+        <g transform="rotate(6 218 60)">
+          <rect x="204" y="42" width="28" height="34" rx="2" fill="#c8a24e"/>
+          <rect x="208" y="46" width="20" height="26" fill="#ffd6e1"/>
+          <path d="M218 66 C211 61 212 54 216 54 C217 54 218 55 218 56 C218 55 219 54 220 54 C224 54 225 61 218 66Z" fill="#ff6f91"/>
+        </g>
+      </svg>
+
+      <!-- Tele antigua: al tocarla se prende con "Si la vida te da mandarinas" -->
+      <button id="basementTv" class="b-tv hotspot" aria-label="Televisor">
+        <!-- Tele en 3D: está a la izquierda del centro, así que se ven su tapa y su lado derecho -->
+        <svg viewBox="0 0 230 200" aria-hidden="true">
+          <path d="M131 39 L98 4 M131 39 L176 2" stroke="#3a3a40" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="98" cy="4" r="4" fill="#c9ccd6"/><circle cx="176" cy="2" r="4" fill="#c9ccd6"/>
+          <path d="M6 50 L46 28 H216 L176 50Z" fill="#a8764e"/>
+          <path d="M20 46 L50 31 H200 L172 46Z" fill="none" stroke="#8a5a35" stroke-width="1.5"/>
+          <ellipse cx="131" cy="39" rx="14" ry="5" fill="#3a3a40"/>
+          <path d="M176 50 L216 28 V152 L176 176Z" fill="#5b3423"/>
+          <path d="M184 60 L208 47 M184 80 L208 67 M184 100 L208 87 M184 120 L208 107" stroke="#4a2a1f" stroke-width="2"/>
+          <rect x="6" y="50" width="170" height="126" rx="10" fill="#8a5a35"/>
+          <rect x="14" y="58" width="118" height="110" rx="14" fill="#2a1a14"/>
+          <rect x="20" y="64" width="106" height="98" rx="12" fill="#1a1c1f"/>
+          <rect x="138" y="58" width="32" height="110" rx="6" fill="#6b4228"/>
+          <circle cx="155" cy="80" r="8" fill="#000" opacity=".25"/><circle cx="154" cy="78" r="8" fill="#c8a24e"/><path d="M154 72 V78" stroke="#6b4228" stroke-width="2"/>
+          <circle cx="155" cy="104" r="8" fill="#000" opacity=".25"/><circle cx="154" cy="102" r="8" fill="#c8a24e"/><path d="M150 98 L154 102" stroke="#6b4228" stroke-width="2"/>
+          <g stroke="#4a2a1f" stroke-width="2"><path d="M144 122 H164 M144 128 H164 M144 134 H164 M144 140 H164 M144 146 H164"/></g>
+          <circle class="tv-led" cx="154" cy="158" r="3" fill="#5b3423"/>
+          <path d="M8 172 H174" stroke="#000" stroke-opacity=".3" stroke-width="4"/>
+        </svg>
+        <span class="tv-screen">
+          <svg class="tv-scene" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="tvSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8fd3ff"/><stop offset=".7" stop-color="#ffe0c2"/>
+              </linearGradient>
+            </defs>
+            <rect width="160" height="120" fill="url(#tvSky)"/>
+            <circle cx="128" cy="26" r="10" fill="#fff3c4"/>
+            <path d="M0 62 H160 V74 H0Z" fill="#3a8fd0"/>
+            <path d="M0 66 q10 -2 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#bfe6ff" stroke-width="1.2" fill="none"/>
+            <path d="M0 74 Q40 64 80 72 T160 70 V120 H0Z" fill="#8cc152"/>
+            <g class="tv-trees">
+              <rect x="18" y="66" width="4" height="16" fill="#6b4228"/><circle cx="20" cy="62" r="13" fill="#2f7a3e"/>
+              <rect x="128" y="70" width="4" height="16" fill="#6b4228"/><circle cx="130" cy="66" r="12" fill="#2f7a3e"/>
+              <g fill="#ff9f1c"><circle cx="14" cy="58" r="2.6"/><circle cx="24" cy="56" r="2.6"/><circle cx="20" cy="66" r="2.6"/><circle cx="28" cy="64" r="2.6"/>
+              <circle cx="124" cy="62" r="2.6"/><circle cx="134" cy="60" r="2.6"/><circle cx="130" cy="70" r="2.6"/><circle cx="137" cy="68" r="2.6"/></g>
+            </g>
+            <rect x="62" y="86" width="36" height="4" rx="1" fill="#8a5a35"/>
+            <path d="M64 90 V98 M96 90 V98" stroke="#6b4228" stroke-width="2"/>
+            <circle cx="73" cy="76" r="4" fill="#3a2230"/><path d="M69 86 q4 -8 8 0Z" fill="#ffd166"/>
+            <circle cx="87" cy="76" r="4" fill="#3a2230"/><path d="M83 86 q4 -8 8 0Z" fill="#7cc6ff"/>
+            <path class="tv-heart" d="M80 70 C74 65 75 59 78 59 C79 59 80 60 80 61 C80 60 81 59 82 59 C85 59 86 65 80 70Z" fill="#ff6f91"/>
+            <g class="tv-falling" fill="#ff9f1c">
+              <circle cx="40" cy="0" r="3"/><circle cx="100" cy="0" r="3"/><circle cx="150" cy="0" r="3"/><circle cx="10" cy="0" r="3"/>
+            </g>
+            <g font-family="Caveat, cursive" font-weight="600" text-anchor="middle" fill="#fffafc" stroke="#c45f00" stroke-width=".7" paint-order="stroke">
+              <text x="80" y="20" font-size="19">Si la vida te da</text>
+              <text x="80" y="40" font-size="21">mandarinas 🍊</text>
+            </g>
+          </svg>
+          <span class="tv-static"></span>
+          <span class="tv-osd">CH 7</span>
+          <span class="tv-glare"></span>
+        </span>
+      </button>
+
+      <!-- El archivo de recuerdos: carpetas con las cartas (se arma desde script.js con archivo.js) -->
+      <div id="archiveView" class="archive-view" role="dialog" aria-modal="true" aria-label="Archivo de recuerdos" hidden>
+        <div class="archive-box">
+          <header class="archive-head">
+            <button id="archiveBack" class="archive-btn">✕ Cerrar</button>
+            <div>
+              <p class="small-text">ARCHIVO DE RECUERDOS</p>
+              <h2 id="archiveTitle">Todas nuestras cartas</h2>
+            </div>
+            <span id="archiveCount" class="archive-count"></span>
+          </header>
+          <div id="archiveIndex" class="archive-index"></div>
+          <div id="archiveLetter" class="archive-letter" hidden></div>
+        </div>
+      </div>
+
+      <!-- La tele de cerca (la escena se copia desde la tele chica) -->
+      <div id="tvZoom" class="gift-reveal tv-zoom" role="dialog" aria-modal="true" aria-label="La tele de cerca">
+        <div class="tv-zoom-box">
+          <div id="tvBig" class="tv-big">
+            <video id="tvVideo" class="tv-video" playsinline loop hidden></video>
+            <span class="tv-glare"></span>
+          </div>
+          <button id="tvOff" class="back-button">Apagar la tele</button>
+        </div>
+      </div>
+
+      <!-- Ratoncito blanco: se asoma por detrás de la mesita -->
+      <button id="basementMouse" class="b-mouse hotspot" aria-label="Ratoncito">
+        <svg viewBox="0 0 60 40" aria-hidden="true">
+          <path d="M8 30 C0 28 0 20 6 18" stroke="#ffb3c7" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="28" cy="28" rx="20" ry="11" fill="#fbf8ff" stroke="#e0d8ea" stroke-width="1"/>
+          <circle cx="42" cy="16" r="7" fill="#fbf8ff" stroke="#e0d8ea" stroke-width="1"/><circle cx="42" cy="16" r="4" fill="#ffb3c7"/>
+          <ellipse cx="46" cy="25" rx="10" ry="8" fill="#fbf8ff" stroke="#e0d8ea" stroke-width="1"/>
+          <circle cx="49" cy="22" r="1.8" fill="#2a1620"/>
+          <circle cx="56" cy="27" r="2.2" fill="#ff8fb1"/>
+          <path d="M54 29 l6 1 M54 30 l5 3" stroke="#d9cfe3" stroke-width=".8"/>
+        </svg>
+      </button>
+
+      <div id="basementDust" class="b-dust" aria-hidden="true"></div>
+
+      <button id="basementBack" class="b-back">↑ Volver arriba</button>
+      <p class="b-hint">Encontraste el sótano secreto 🤫</p>
+      <div class="b-vignette" aria-hidden="true"></div>
+      <div class="b-fade" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div id="bubble" class="bubble" hidden></div>
+
+  <!-- 3. EL LIBRO ABIERTO (se pasan las páginas) -->
+  <section id="libro" class="screen" aria-label="Libro">
+    <div class="reader-page">
+      <header class="reader-top">
+        <button id="readerClose" class="reader-close">← Librería</button>
+        <p id="readerLabel" class="small-text"></p>
+      </header>
+      <div id="reader" class="reader">
+        <div id="sheetLeft" class="sheet pg-left"></div>
+        <div id="sheetRight" class="sheet pg-right"></div>
+      </div>
+      <nav class="reader-nav">
+        <button id="readerPrev" class="reader-arrow" aria-label="Página anterior">‹</button>
+        <span id="readerCounter"></span>
+        <button id="readerNext" class="reader-arrow" aria-label="Página siguiente">›</button>
+      </nav>
+    </div>
+  </section>
+
+  <div id="photoZoom" class="photo-zoom" hidden>
+    <div><img id="photoZoomImg" alt=""><p>Toca para cerrar</p></div>
+  </div>
+
+  <!-- Efecto "tinta a mano" para los dibujitos del libro III: líneas temblorosas y achurado -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="inkWobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" scale="2.4"/>
+      </filter>
+      <pattern id="inkHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="5" fill="#fbf3e6"/>
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#1b1416" stroke-width="1.5"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <audio id="bgMusic" loop preload="none"><source src="music/navidad.mp3" type="audio/mpeg"></audio>
+  <audio id="fireSound" loop preload="none"><source src="music/fogata.mp3" type="audio/mpeg"></audio>
+  <audio id="discAudio" preload="none"></audio>
+  <audio id="voiceNote" preload="metadata" src="music/grabacion.mp4"></audio>
+  <script src="libros.js"></script>
+  <script src="discos.js"></script>
+  <script src="archivo.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

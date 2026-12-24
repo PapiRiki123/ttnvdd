@@ -1,0 +1,16 @@
+FOTOS DEL LIBRO I ("Nuestro año a la distancia")
+
+Pon aquí una foto por página, con estos nombres exactos:
+01.jpg  -> 14 de enero de 2026
+02.jpg  -> Cosas que no hacía con nadie
+03.jpg  -> Un poquito de distancia
+04.jpg  -> Mayo: tu cumpleaños
+05.jpg  -> Julio: te lo dije
+06.jpg  -> Por ti
+07.jpg  -> Aprobaste mate
+08.jpg  -> Hoy
+09.jpg  -> Lo que viene
+
+Las fotos se muestran completas (sin recortar) y al tocarlas se abren en grande.
+Si falta una foto, la página muestra un recuadro de "Foto pendiente".
+Para que cargue rápido en el celular, procura que cada foto pese menos de 1 MB.

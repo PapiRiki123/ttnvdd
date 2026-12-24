@@ -1,0 +1,7 @@
+﻿CANCIONES DEL DISCO 1 (Starboy - The Weeknd)
+
+Pon aquí las canciones en mp3, con nombres numerados: 01.mp3, 02.mp3, 03.mp3...
+Luego agrégalas en discos.js (en el disco 1, lista "canciones") en el orden en que deben sonar, por ejemplo:
+  { titulo: 'Nombre de la canción', archivo: 'discos/1/02.mp3' }
+
+La portada del disco es discos/1.jpg
