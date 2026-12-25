@@ -26,7 +26,9 @@ Cómo se ve:
          (se guarda en el navegador). Para volver a probarlo: index.html?reiniciar
        · 2 cajones abajo que se abren y cierran. Del cajón 1 sale una grabadora antigua
          que reproduce music/grabacion.mp4 (la música de fondo se pausa mientras suena).
-         El cajón 2 está vacío (su texto está en DRAWERS en script.js).
+         Del cajón 2 sale un reproductor MP3 rosado con "Found Love" (We the Lion) y la letra
+         en español que va avanzando con la canción: audio en cancion/found-love.mp3 y la letra
+         en cancion/letra.js (formato [m:ss] línea).
    - SÓTANO SECRETO: cada toque a la chimenea muestra un numerito (si para de tocar, vuelve a 0).
      Al llegar a 67 toques seguidos la chimenea se corre, aparece un pasillo secreto y se baja
      a un sótano en perspectiva: foco colgando, escalera, lucecitas en la pared, neón de corazón,

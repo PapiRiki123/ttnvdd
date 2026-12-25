@@ -637,6 +637,32 @@
         </article>
       </div>
 
+      <!-- El reproductor MP3 que sale del cajón 2 (canción y letra en cancion/) -->
+      <div id="mp3View" class="gift-reveal mp3-view" role="dialog" aria-modal="true" aria-label="Reproductor MP3">
+        <article id="mp3" class="mp3-device">
+          <div class="mp3-screen">
+            <div class="mp3-head">
+              <span class="mp3-note">♫</span>
+              <div class="mp3-titles">
+                <strong id="mp3Title">Found Love</strong>
+                <span id="mp3Artist">We Are The Lion</span>
+              </div>
+              <span class="mp3-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div id="mp3Lyrics" class="mp3-lyrics" aria-live="polite"></div>
+            <div class="mp3-progress"><div id="mp3Bar" class="mp3-bar"></div></div>
+            <div class="mp3-times"><span id="mp3Now">0:00</span><span id="mp3Total">–:––</span></div>
+          </div>
+          <div class="mp3-wheel">
+            <button id="mp3Back" class="mp3-wheel-btn top" aria-label="Volver al inicio">&#x23EE;&#xFE0E;</button>
+            <button id="mp3Rew" class="mp3-wheel-btn left" aria-label="Atrasar 10 segundos">&#x25C0;&#xFE0E;&#x25C0;&#xFE0E;</button>
+            <button id="mp3Fwd" class="mp3-wheel-btn right" aria-label="Adelantar 10 segundos">&#x25B6;&#xFE0E;&#x25B6;&#xFE0E;</button>
+            <button id="mp3Close" class="mp3-wheel-btn bottom" aria-label="Guardar el reproductor">✕</button>
+            <button id="mp3Play" class="mp3-center" aria-label="Reproducir">▶</button>
+          </div>
+        </article>
+      </div>
+
       <!-- El portarretrato de la librería, en grande -->
       <div id="frameView" class="gift-reveal frame-view" role="dialog" aria-modal="true" aria-label="Portarretrato">
         <article class="frame-card">
@@ -1042,9 +1068,11 @@
   <audio id="fireSound" loop preload="none"><source src="music/fogata.mp3" type="audio/mpeg"></audio>
   <audio id="discAudio" preload="none"></audio>
   <audio id="voiceNote" preload="metadata" src="music/grabacion.mp4"></audio>
+  <audio id="mp3Audio" preload="metadata" src="cancion/found-love.mp3"></audio>
   <script src="libros.js"></script>
   <script src="discos.js"></script>
   <script src="archivo.js"></script>
+  <script src="cancion/letra.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

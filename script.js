@@ -79,7 +79,7 @@ const SHELVES = [
 // `say` es lo que aparece al abrir un cajón sin sorpresa.
 const DRAWERS = [
   { drawer: 1, x: 22, y: 384, w: 126, h: 100, recorder: true },
-  { drawer: 2, x: 152, y: 384, w: 126, h: 100, say: 'Este cajón está vacío… 🙈' }
+  { drawer: 2, x: 152, y: 384, w: 126, h: 100, mp3: true }
 ];
 
 // Guirnaldas doradas del árbol: curvas cuadráticas [x0, y0, cx, cy, x1, y1]
@@ -740,6 +740,7 @@ function closeShelf(updateHash = true) {
   if (!room.classList.contains('shelf-open')) return;
   bubble.hidden = true;
   closeRecorder();
+  closeMp3();
   document.getElementById('frameView').classList.remove('show');
   room.querySelector('.stage').style.transform = '';
   room.classList.remove('shelf-open');
@@ -752,8 +753,147 @@ function toggleDrawer(drawer) {
   if (!isOpen) return (bubble.hidden = true);
   const config = DRAWERS.find(d => d.drawer === Number(drawer.dataset.drawer));
   if (config.recorder) return openRecorder();
+  if (config.mp3) return openMp3();
   setTimeout(() => showBubble(drawer, config.say), 250);
 }
+
+/* ---------- El reproductor MP3 del cajón 2 (letra en cancion/letra.js) ---------- */
+
+const mp3Audio = document.getElementById('mp3Audio');
+const mp3 = document.getElementById('mp3');
+const mp3View = document.getElementById('mp3View');
+const mp3Lyrics = document.getElementById('mp3Lyrics');
+const mp3PlayBtn = document.getElementById('mp3Play');
+let mp3Lines = [];   // { t: segundos o null, text, el }
+let mp3Current = -1;
+let mp3Primed = null;
+
+// Lee la letra: "[m:ss.x] texto" por línea; las líneas sin tiempo se reparten solas
+function parseLyrics(raw) {
+  const lines = [];
+  String(raw || '').split(/\r?\n/).forEach(row => {
+    const stamps = [...row.matchAll(/\[(\d+):(\d+(?:[.,]\d+)?)\]/g)];
+    const [text, sub = ''] = row.replace(/\[[^\]]*\]/g, '').split('|').map(s => s.trim());
+    if (!stamps.length) {
+      if (text) lines.push({ t: null, text, sub });
+      return;
+    }
+    stamps.forEach(m => lines.push({ t: Number(m[1]) * 60 + Number(m[2].replace(',', '.')), text, sub }));
+  });
+  lines.sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity));
+  // Si ninguna tiene tiempo se ordenan tal cual vinieron
+  return lines;
+}
+
+function buildMp3() {
+  const song = typeof CANCION !== 'undefined' ? CANCION : {};
+  if (song.titulo) document.getElementById('mp3Title').textContent = song.titulo;
+  if (song.artista) document.getElementById('mp3Artist').textContent = song.artista;
+  mp3Lines = parseLyrics(song.letra);
+  if (!mp3Lines.length) mp3Lines = [{ t: 0, text: '♪ ♪ ♪' }];
+  mp3Lyrics.innerHTML = '';
+  mp3Lines.forEach(line => {
+    line.el = document.createElement('p');
+    line.el.className = line.text ? 'mp3-line' : 'mp3-line gap';
+    line.el.textContent = line.text || '♪';
+    if (line.sub) {
+      const sub = document.createElement('small');
+      sub.textContent = line.sub;
+      line.el.appendChild(sub);
+    }
+    mp3Lyrics.appendChild(line.el);
+  });
+  mp3Current = -1;
+}
+
+// Tiempos de las líneas: las que no tienen se reparten a lo largo de la canción
+function mp3Times() {
+  if (mp3Lines.every(l => l.t !== null)) return mp3Lines.map(l => l.t);
+  const total = mp3Audio.duration || 0;
+  return mp3Lines.map((l, i) => l.t ?? (total * i) / mp3Lines.length);
+}
+
+function syncLyrics(force = false) {
+  const now = mp3Audio.currentTime;
+  const times = mp3Times();
+  let idx = -1;
+  times.forEach((t, i) => { if (now + 0.15 >= t) idx = i; });
+  if (idx === mp3Current && !force) return;
+  mp3Current = idx;
+  mp3Lines.forEach((l, i) => {
+    l.el.classList.toggle('now', i === idx);
+    l.el.classList.toggle('past', i < idx);
+  });
+  const target = mp3Lines[Math.max(idx, 0)].el;
+  const top = target.offsetTop - mp3Lyrics.clientHeight / 2 + target.offsetHeight / 2;
+  mp3Lyrics.scrollTo({ top: Math.max(0, top), behavior: force ? 'auto' : 'smooth' });
+}
+
+function primeMp3() {
+  if (mp3Primed) return mp3Primed;
+  mp3Audio.muted = true;
+  mp3Primed = mp3Audio.play()
+    .then(() => { mp3Audio.pause(); mp3Audio.currentTime = 0; })
+    .catch(() => {})
+    .finally(() => { mp3Audio.muted = false; });
+  return mp3Primed;
+}
+
+function playMp3() {
+  primeMp3().then(() => {
+    stopDisc();
+    pauseAmbient();
+    mp3Audio.play().catch(() => {});
+  });
+}
+
+function openMp3() {
+  bubble.hidden = true;
+  if (!mp3Lines.length) buildMp3();
+  primeMp3();
+  setTimeout(() => { mp3View.classList.add('show'); syncLyrics(true); }, 450);
+  setTimeout(playMp3, 1500);
+}
+
+function closeMp3() {
+  if (!mp3View.classList.contains('show')) return;
+  mp3Audio.pause();
+  mp3View.classList.remove('show');
+  resumeMusic();
+}
+
+function seekMp3(seconds, absolute = false) {
+  if (!mp3Audio.duration) return;
+  const t = absolute ? seconds : mp3Audio.currentTime + seconds;
+  mp3Audio.currentTime = Math.min(Math.max(0, t), mp3Audio.duration - 0.1);
+  syncLyrics(true);
+}
+
+mp3Audio.addEventListener('play', () => {
+  mp3.classList.add('playing');
+  mp3PlayBtn.textContent = '❚❚';
+  mp3PlayBtn.setAttribute('aria-label', 'Pausar');
+});
+mp3Audio.addEventListener('pause', () => {
+  mp3.classList.remove('playing');
+  mp3PlayBtn.textContent = '▶';
+  mp3PlayBtn.setAttribute('aria-label', 'Reproducir');
+});
+mp3Audio.addEventListener('ended', () => {
+  mp3Audio.currentTime = 0;
+  syncLyrics(true);
+  resumeMusic();
+});
+mp3Audio.addEventListener('timeupdate', () => {
+  const total = mp3Audio.duration || 0;
+  document.getElementById('mp3Bar').style.width = total ? `${(mp3Audio.currentTime / total) * 100}%` : '0';
+  document.getElementById('mp3Now').textContent = formatTime(mp3Audio.currentTime);
+  document.getElementById('mp3Total').textContent = total ? formatTime(total) : '–:––';
+  syncLyrics();
+});
+mp3Audio.addEventListener('error', () => {
+  document.getElementById('mp3Total').textContent = 'sin canción';
+});
 
 /* ---------- La grabadora del cajón ---------- */
 
@@ -2331,6 +2471,19 @@ room.addEventListener('click', event => {
   if (event.target.closest('#tapePlay')) return voice.paused ? playVoice() : voice.pause();
   if (event.target.closest('.tape-progress')) return seekVoice(event);
   if (event.target.closest('#recorderClose') || event.target === recorderView) return closeRecorder();
+  if (event.target.closest('#mp3Play')) return mp3Audio.paused ? playMp3() : mp3Audio.pause();
+  if (event.target.closest('#mp3Back')) return seekMp3(0, true);
+  if (event.target.closest('#mp3Rew')) return seekMp3(-10);
+  if (event.target.closest('#mp3Fwd')) return seekMp3(10);
+  if (event.target.closest('.mp3-progress')) {
+    const r = event.target.closest('.mp3-progress').getBoundingClientRect();
+    return seekMp3(((event.clientX - r.left) / r.width) * (mp3Audio.duration || 0), true);
+  }
+  if (event.target.closest('.mp3-line') && mp3Audio.duration) {
+    const i = mp3Lines.findIndex(l => l.el === event.target.closest('.mp3-line'));
+    return seekMp3(mp3Times()[i], true);
+  }
+  if (event.target.closest('#mp3Close') || event.target === mp3View) return closeMp3();
   if (event.target.closest('#revealCopy')) return copyCode();
   if (event.target.closest('#revealClose') || event.target === giftReveal) return closeReveal();
   const bookButton = event.target.closest('[data-book]');
