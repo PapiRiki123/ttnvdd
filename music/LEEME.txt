@@ -1,7 +1,7 @@
 navidad.mp3   -> música navideña de fondo, suena en loop todo el tiempo (volumen 60 %).
 fogata.mp3    -> sonido de la fogata, suena en loop junto con la música, más bajito (volumen 22 %).
                  Los volúmenes se cambian en script.js (busca "music.volume" y "fire.volume").
-grabacion.mp4 -> el audio de la grabadora que sale del cajón 1 de la librería.
+grabacion.m4a -> el audio de la grabadora que sale del cajón 1 de la librería.
                  Mientras suena (o un video del álbum), la música y la fogata se pausan.
 
 Para cambiar cualquiera, reemplaza el archivo manteniendo el mismo nombre.

@@ -75,7 +75,7 @@ const SHELVES = [
   ] }
 ];
 
-// Los 2 cajones de abajo. El 1 tiene la grabadora (audio: music/grabacion.mp4);
+// Los 2 cajones de abajo. El 1 tiene la grabadora (audio: music/grabacion.m4a);
 // `say` es lo que aparece al abrir un cajón sin sorpresa.
 const DRAWERS = [
   { drawer: 1, x: 22, y: 384, w: 126, h: 100, recorder: true },
@@ -97,6 +97,10 @@ const hint = document.getElementById('roomHint');
 const bubble = document.getElementById('bubble');
 const giftReveal = document.getElementById('giftReveal');
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Modo liviano para celulares y compus con pocos núcleos: menos nieve, sin
+// desenfoques y lucecitas que se redibujan menos veces (ver .lite en style.css)
+const LITE = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+document.documentElement.classList.toggle('lite', LITE);
 
 let introTimer;
 let bubbleTimer;
@@ -154,7 +158,7 @@ function buildRoofLights() {
 
 function buildSnow() {
   const snowfall = document.getElementById('snowfall');
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < (LITE ? 30 : 70); i++) {
     const flake = document.createElement('span');
     const size = 2 + Math.random() * 4;
     flake.className = 'flake';
@@ -1424,6 +1428,22 @@ function renderSpread() {
   document.getElementById('readerCounter').textContent = spreadIndex === 0 ? 'Portada' : `${spreadIndex} / ${total}`;
   document.getElementById('readerPrev').disabled = spreadIndex === 0;
   document.getElementById('readerNext').disabled = spreadIndex === total;
+  prefetchPages(total);
+}
+
+// Descarga de antemano las fotos de la página siguiente y la anterior,
+// así al pasar la hoja ya están listas y no se ve el hueco mientras cargan
+const prefetched = new Set();
+function prefetchPages(total) {
+  [spreadIndex + 1, spreadIndex + 2, spreadIndex - 1].forEach(i => {
+    if (i < 0 || i > total) return;
+    const html = isSingle() ? singleHTML(i) : (({ left, right }) => left + right)(spread(i));
+    for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) {
+      if (prefetched.has(src)) continue;
+      prefetched.add(src);
+      new Image().src = src;
+    }
+  });
 }
 
 function makeLeaf(side, front, back) {

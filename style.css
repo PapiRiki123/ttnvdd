@@ -2717,3 +2717,43 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ===================== Rendimiento ===================== */
+
+/* Cuando una ventanita tapa la sala o el sótano, lo de atrás deja de animarse
+   (nadie lo ve y así el celular no gasta en redibujarlo) */
+.room:has(.gift-reveal.show) .stage *,
+.basement:has(.gift-reveal.show, .archive-view:not([hidden])) > :not(.gift-reveal, .archive-view),
+.basement:has(.gift-reveal.show, .archive-view:not([hidden])) > :not(.gift-reveal, .archive-view) * {
+    animation-play-state: paused !important;
+}
+
+/* Modo liviano (celulares y compus con pocos núcleos; lo activa script.js) */
+.lite *,
+.lite *::before,
+.lite *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+/* sin el desenfoque, los fondos transparentes se oscurecen un poco para que se lea igual */
+.lite .gift-reveal { background: rgba(10, 4, 16, .84); }
+.lite .reveal-card { background: rgba(48, 22, 60, .94); }
+.lite { --card: rgba(40, 18, 52, .8); }
+.lite .room-hint { background-color: rgba(22, 11, 32, .8); }
+
+/* Las lucecitas y el fuego dentro de los dibujos SVG cambian a saltitos:
+   se ven igual de vivos pero el celular redibuja muchas menos veces por segundo */
+.lite .tree-light,
+.lite .roof-light,
+.lite .mantel-lights circle,
+.lite .shelf-light,
+.lite .b-bulb-light,
+.lite .star,
+.lite .rec-light { animation-timing-function: steps(3, jump-none) !important; }
+.lite .flame { animation-timing-function: steps(4, jump-none) !important; }
+
+/* Los brillos que animan un drop-shadow (filtro caro) pasan a un latido suave */
+.lite .frame-btn svg,
+.lite .flower-btn:not(.used) svg,
+.lite .archive-book svg { animation: litePulse 2.4s ease-in-out infinite; filter: drop-shadow(0 0 4px rgba(255, 214, 225, .6)); }
+@keyframes litePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
